@@ -3,6 +3,7 @@ import feedparser
 import requests
 from database import add_article, get_sources, update_source_last_fetched, disable_source
 from datetime import datetime
+from source_policy import is_free_rss_source
 
 # Track failures in-memory during a single run (reset each run)
 _FAILURE_COUNTS = {}
@@ -48,6 +49,9 @@ def run_rss_aggregator():
     disabled_count = 0
 
     for source in sources:
+        if not is_free_rss_source(source):
+            print(f'Skipping paid RSS source: {source["name"]} ({source["url"]})')
+            continue
         print(f'Fetching: {source["name"]} ({source["url"]})')
         articles = fetch_rss_feed(source['url'], source['name'])
 

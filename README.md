@@ -20,7 +20,6 @@ A customizable intelligence sentinel. Currently monitors all things Anduril and 
 | David Kirtley (@Dkirtley) | X API | 1 |
 | Billy Thalheimer (@billythalheimer) | X API | 1 |
 | Thomas Healy (@ThomasHealyCEO) | X API | 1 |
-| MIT Technology Review | RSS | 2 |
 | IEEE Spectrum | RSS | 2 |
 | Hackaday | RSS | 2 |
 | Ars Technica | RSS | 2 |
@@ -28,6 +27,8 @@ A customizable intelligence sentinel. Currently monitors all things Anduril and 
 | SpaceX | RSS | 2 |
 | 3D Printing Industry | RSS | 2 |
 | The Drive - War Zone | RSS | 2 |
+| DefenseScoop | RSS | 2 |
+| Interesting Engineering | RSS | 2 |
 
 ## Quick Start
 

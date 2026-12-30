@@ -32,6 +32,7 @@ from scraper_anduril import run_anduril_scraper
 from monitor_x import run_x_monitor
 from feed_rss import run_rss_aggregator
 from intelligence import generate_summary
+from source_policy import is_free_rss_source
 
 logging.basicConfig(
     level=logging.INFO,
@@ -197,6 +198,8 @@ def format_digest() -> tuple[str, list[int]]:
     rss_lines = []
     rss_ids = []
     for source in rss_sources:
+        if not is_free_rss_source(source):
+            continue
         # Get most recent article for this source, regardless of is_notified
         article = get_most_recent_article_by_source(source['name'])
         if article:
