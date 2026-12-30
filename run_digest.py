@@ -173,13 +173,13 @@ def format_digest() -> tuple[str, list[int]]:
 
     x_lines = []
     x_ids = []
+    seen_tweet_urls = set()
     for username, tweets in x_by_user.items():
         for tweet in tweets[:3]:  # max 3 per user
-            summary = generate_summary(tweet['title'], tweet['summary'] or '', 'defense tech, AI, startups')
-            if len(summary) > 150:
-                summary = summary[:150].rsplit(' ', 1)[0] + '...'
+            if tweet['url'] in seen_tweet_urls:
+                continue
+            seen_tweet_urls.add(tweet['url'])
             x_lines.append(f"• [{tweet['title']}]({tweet['url']})")
-            x_lines.append(f"  _{summary}_")
             x_ids.append(tweet['id'])
 
     if x_lines:

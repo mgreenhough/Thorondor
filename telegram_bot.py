@@ -32,9 +32,7 @@ async def commands_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
         '🦅 Thorondor Commands:\n\n'
         '/digest — run daily digest now\n'
-        '/add <username> — watch an X account (Tier 1)\n'
-        '/delete <username> — stop watching\n'
-        '/list — show monitored accounts\n'
+        '/list — show monitored X account\n'
         '/update — pull latest code from GitHub\n'
         '/commands — show this list'
     )
@@ -74,10 +72,10 @@ async def add_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text('Usage: /add <username>')
         return
     username = context.args[0].lstrip('@')
-    if add_x_user(username, tier=1):
-        await update.message.reply_text(f'✅ @{username} added to Tier 1 watch list.')
+    if username.lower() == 'palmerluckey':
+        await update.message.reply_text('✅ Palmer Luckey is the configured Tier 1 X account.')
     else:
-        await update.message.reply_text(f'⚠️ Failed to add @{username} (already exists?).')
+        await update.message.reply_text('⚠️ Thorondor monitors only @PalmerLuckey.')
 
 
 async def delete_command(update: Update, context: ContextTypes.DEFAULT_TYPE):

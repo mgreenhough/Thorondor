@@ -12,12 +12,12 @@ def get_connection():
 def add_article(title, summary, url, source, source_type, tier=2, content_hash=None, topics=None, entities=None, published_at=None):
     conn = get_connection()
     try:
-        conn.execute('''
+        cursor = conn.execute('''
             INSERT OR IGNORE INTO articles (title, summary, url, source, source_type, tier, content_hash, topics, entities, published_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ''', (title, summary, url, source, source_type, tier, content_hash, topics, entities, published_at))
         conn.commit()
-        return True
+        return cursor.rowcount > 0
     except Exception as e:
         print(f'Error adding article: {e}')
         return False
@@ -133,21 +133,28 @@ def disable_source(source_id):
 
 def get_x_users(active_only=True):
     conn = get_connection()
-    query = 'SELECT * FROM x_users WHERE 1=1'
-    params = []
+    query = "SELECT * FROM x_users WHERE username = 'PalmerLuckey'"
     if active_only:
         query += ' AND is_active = 1'
+    query += ' AND tier = 1'
     rows = conn.execute(query).fetchall()
     conn.close()
     return [dict(row) for row in rows]
 
 
 def add_x_user(username, tier=1):
+    username = username.lstrip('@')
+    if username.lower() != 'palmerluckey':
+        return False
     conn = get_connection()
     try:
         conn.execute(
             'INSERT OR IGNORE INTO x_users (username, tier) VALUES (?, ?)',
-            (username.lstrip('@'), tier)
+            (username, 1)
+        )
+        conn.execute(
+            'UPDATE x_users SET is_active = 1, tier = 1 WHERE username = ?',
+            (username,)
         )
         conn.commit()
         return True
@@ -159,10 +166,32 @@ def add_x_user(username, tier=1):
 
 
 def delete_x_user(username):
+    username = username.lstrip('@')
+    if username.lower() == 'palmerluckey':
+        conn = get_connection()
+        conn.close()
+        return
     conn = get_connection()
     conn.execute(
         'UPDATE x_users SET is_active = 0 WHERE username = ?',
-        (username.lstrip('@'),)
+        (username,)
+    )
+    conn.commit()
+    conn.close()
+
+
+def configure_palmer_only_x_monitor():
+    """Keep Palmer Luckey as the only active X account."""
+    conn = get_connection()
+    conn.execute(
+        "UPDATE x_users SET is_active = 0, tier = 2 WHERE lower(username) != 'palmerluckey'"
+    )
+    conn.execute(
+        '''
+        INSERT INTO x_users (username, x_user_id, tier, is_active)
+        VALUES ('PalmerLuckey', NULL, 1, 1)
+        ON CONFLICT(username) DO UPDATE SET tier = 1, is_active = 1
+        '''
     )
     conn.commit()
     conn.close()

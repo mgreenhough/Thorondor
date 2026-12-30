@@ -3,7 +3,13 @@ import os
 from datetime import datetime, timezone, timedelta
 from dotenv import load_dotenv
 import requests
-from database import add_article, get_x_users, update_x_user_id, get_connection
+from database import (
+    add_article,
+    configure_palmer_only_x_monitor,
+    get_x_users,
+    update_x_user_id,
+    get_connection,
+)
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 dotenv_path = os.path.join(SCRIPT_DIR, '.env')
@@ -88,7 +94,7 @@ def fetch_tweets(user_id, username, max_results=5, since_id=None):
             continue
         tweet_url = f'https://x.com/{username}/status/{tweet["id"]}'
         articles.append({
-            'title': f'@{username}: {tweet["text"][:100]}...',
+            'title': f'@{username}: {tweet["text"]}',
             'url': tweet_url,
             'summary': tweet['text'],
             'published_at': created_at
@@ -142,6 +148,7 @@ def run_x_monitor():
         print('X_BEARER_TOKEN not set')
         return 0
 
+    configure_palmer_only_x_monitor()
     users = get_x_users(active_only=True)
     if not users:
         print('No X users configured. Use /add <username> to add accounts.')

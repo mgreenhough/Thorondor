@@ -8,10 +8,6 @@ INSERT INTO sources (name, url, source_type) VALUES
 ('3D Printing Industry', 'https://3dprintingindustry.com/feed/', 'rss'),
 ('The Drive - War Zone', 'https://www.thedrive.com/the-war-zone/rss', 'rss');
 
--- Tier 1 X users (new tweets only, max 5 per user)
+-- Tier 1 X user (new tweets only, max 5)
 INSERT INTO x_users (username, tier) VALUES
-('PalmerLuckey', 1),
-('isaiah_p_taylor', 1),
-('Dkirtley', 1),
-('billythalheimer', 1),
-('ThomasHealyCEO', 1);
+('PalmerLuckey', 1);
